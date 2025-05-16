@@ -60,12 +60,11 @@ func _process(delta):
 	if Input.is_action_just_pressed("render"):
 		render_anim()
 	
-	var frame := 0
+	var mouse_position_transformed := (get_global_mouse_position() - Vector2(2340.5, 656)) / 64.0
+	var frame := clampi(int(mouse_position_transformed.x), 0, 15) + clampi(int(mouse_position_transformed.y) * 16, 0, 15)
 	
-	var mouse_position_transformed := (get_global_mouse_position() - Vector2(2340.5, 656)) / 1024.0
-	mouse_position_transformed /= 64.0
-	
-	animation_viewer.frame = int(mouse_position_transformed.x) + int(mouse_position_transformed.y * 16.0)
+	if mouse_position_transformed.clamp(Vector2.ZERO, Vector2.ONE * 16.0) == mouse_position_transformed:
+		animation_viewer.frame = frame
 
 func render_anim():
 	var image := Image.create_empty(256, 16, false, Image.FORMAT_RGB8)
@@ -82,6 +81,6 @@ func render_anim():
 	for x in 16:
 		image.fill_rect(Rect2i(Vector2i((x * 16) + 9, 0), Vector2i(7, 16)), Color.FIREBRICK)
 	
-	image.save_png("res://" + float_to_base(floor(randf() * 256.0), 16, "012345678ABCDEFG") + ".png")
+	#image.save_png("user://" + float_to_base(floor(randf() * 4096.0), 16, "012345678ABCDEFG") + ".png")
 	
 	animation_viewer.texture = ImageTexture.create_from_image(image)
