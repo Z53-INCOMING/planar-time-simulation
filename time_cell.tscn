@@ -1,0 +1,74 @@
+[gd_scene load_steps=6 format=3 uid="uid://bngandayl82y2"]
+
+[ext_resource type="Script" path="res://time_cell.gd" id="1_so6s8"]
+[ext_resource type="FontFile" uid="uid://bca4leb61q0q4" path="res://white-rabbit.TTF" id="1_ya4qw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crrbs"]
+bg_color = Color(0.0926804, 0.0926804, 0.0926804, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8xcx2"]
+bg_color = Color(0.0926804, 0.0926804, 0.0926804, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dj1sd"]
+bg_color = Color(0.0926804, 0.0926804, 0.0926804, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[node name="TimeCell" type="Node2D"]
+script = ExtResource("1_so6s8")
+
+[node name="Background" type="Button" parent="."]
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 126.0
+offset_bottom = 126.0
+focus_mode = 0
+theme_override_styles/hover = SubResource("StyleBoxFlat_crrbs")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8xcx2")
+theme_override_styles/normal = SubResource("StyleBoxFlat_dj1sd")
+
+[node name="PositionLabel" type="Label" parent="."]
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 124.0
+offset_bottom = 124.0
+theme_override_fonts/font = ExtResource("1_ya4qw")
+theme_override_font_sizes/font_size = 32
+text = "16"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="T1VelocityLabel" type="Label" parent="."]
+offset_left = 4.0
+offset_top = 5.0
+offset_right = 124.0
+offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("1_ya4qw")
+theme_override_font_sizes/font_size = 16
+text = "16"
+horizontal_alignment = 2
+
+[node name="T2VelocityLabel" type="Label" parent="."]
+offset_left = 3.0
+offset_top = 112.0
+offset_right = 95.0
+offset_bottom = 125.0
+theme_override_fonts/font = ExtResource("1_ya4qw")
+theme_override_font_sizes/font_size = 16
+text = "16"
+vertical_alignment = 2
+
+[connection signal="button_down" from="Background" to="." method="_pressed"]
