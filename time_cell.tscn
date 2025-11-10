@@ -39,36 +39,15 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_dj1sd")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_8xcx2")
 theme_override_styles/hover = SubResource("StyleBoxFlat_crrbs")
 
-[node name="PositionLabel" type="Label" parent="."]
+[node name="Label" type="Label" parent="."]
 offset_left = 4.0
-offset_top = 6.0
+offset_top = 4.0
 offset_right = 124.0
 offset_bottom = 124.0
 theme_override_fonts/font = ExtResource("1_ya4qw")
 theme_override_font_sizes/font_size = 32
-text = "16"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 1
-
-[node name="T1VelocityLabel" type="Label" parent="."]
-offset_left = 4.0
-offset_top = 5.0
-offset_right = 124.0
-offset_bottom = 18.0
-theme_override_fonts/font = ExtResource("1_ya4qw")
-theme_override_font_sizes/font_size = 16
-text = "16"
-horizontal_alignment = 2
-
-[node name="T2VelocityLabel" type="Label" parent="."]
-offset_left = 3.0
-offset_top = 112.0
-offset_right = 95.0
-offset_bottom = 125.0
-theme_override_fonts/font = ExtResource("1_ya4qw")
-theme_override_font_sizes/font_size = 16
-text = "16"
-vertical_alignment = 2
 
 [connection signal="button_down" from="Background" to="." method="_pressed"]

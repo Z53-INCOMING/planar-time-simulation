@@ -6,38 +6,6 @@ var time_cells = []
 
 @onready var animation_viewer := $AnimationViewer/Visual
 
-func float_to_base(number: float, base: int, key := "0123456789ABCDEF") -> String:
-	var negative := number < 0.0
-	number = abs(number)
-	
-	var whole := int(number)
-	var result := ""
-	while whole > 0:
-		var remainder = whole % base
-		result = key[remainder] + result
-		whole -= remainder
-		whole /= base
-	
-	var resolution := "00000000"
-	var fraction := int((number - floor(number)) * pow(float(base), float(resolution.length())))
-	var fraction_result := ""
-	for i in resolution.length():
-		var remainder = fraction % base
-		fraction_result = key[remainder] + fraction_result
-		fraction -= remainder
-		fraction /= base
-	
-	if result == "":
-		result = "0"
-	if fraction_result != resolution:
-		fraction_result = "." + fraction_result
-		while fraction_result.ends_with("0"):
-			fraction_result = fraction_result.substr(0, fraction_result.length() - 1)
-	else:
-		fraction_result = ""
-	
-	return ("-" if negative else "") + result + fraction_result
-
 func _ready():
 	for t2 in 16:
 		var row = []
@@ -72,7 +40,7 @@ func render_anim():
 	
 	for t2 in 16:
 		for t1 in 16:
-			var particle_coordinate := Vector2i(floor(time_cells[t2][t1].particle_location), 0)
+			var particle_coordinate := Vector2i(floor(time_cells[t2][t1].location), 0)
 			var time_coordinate := Vector2i(t1 * 16, t2)
 			
 			if particle_coordinate.x > -1 and particle_coordinate.x < 16:
