@@ -44,5 +44,5 @@ func calculate():
 	velocity += acceleration
 	location += velocity
 	
-	label.text = str(location).substr(0, 4) + "\n" + str(velocity).substr(0, 4)
-	modulate = Color((velocity + 4.0) / 8.0, 0.5, (location + 4.0) / 8.0)
+	label.text = str(location).substr(0, 4) + "\n" + str(velocity).substr(0, 4) + "\n" + str(acceleration).substr(0, 4)
+	modulate = Color((velocity + 2.0) / 4.0, 0.5, (location + 2.0) / 4.0)
