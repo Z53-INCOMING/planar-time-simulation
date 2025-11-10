@@ -62,51 +62,41 @@ func float_to_base(number: float, base: int, key := "0123456789ABCDEF") -> Strin
 	return ("-" if negative else "") + result + fraction_result
 
 func calculate():
+	var past_particle_location := Vector2.ZERO
+	
 	if time_coord == Vector2i.ZERO:
-		particle_horizontal_velocity = particle_horizontal_acceleration
-		particle_vertical_velocity = particle_vertical_acceleration
+		particle_horizontal_velocity = 0.0
+		particle_vertical_velocity = 0.0
 	elif time_coord.x == 0:
+		particle_horizontal_velocity = 0.0
 		particle_vertical_velocity = vertical_past.particle_vertical_velocity
-		particle_horizontal_velocity = vertical_past.particle_horizontal_velocity
-		
-		particle_horizontal_velocity += particle_horizontal_acceleration
-		particle_vertical_velocity += particle_vertical_acceleration
-		
-		particle_location = vertical_past.particle_location
-		particle_location += particle_vertical_velocity
+		past_particle_location = Vector2(0.0, vertical_past.particle_location)
 	elif time_coord.y == 0:
-		particle_vertical_velocity = horizontal_past.particle_vertical_velocity
 		particle_horizontal_velocity = horizontal_past.particle_horizontal_velocity
-		
-		particle_horizontal_velocity += particle_horizontal_acceleration
-		particle_vertical_velocity += particle_vertical_acceleration
-		
-		particle_location = horizontal_past.particle_location
-		particle_location += particle_horizontal_velocity
+		particle_vertical_velocity = 0.0
+		past_particle_location = Vector2(horizontal_past.particle_location, 0.0)
 	else:
-		#particle_horizontal_velocity = (vertical_past.particle_horizontal_velocity + horizontal_past.particle_horizontal_velocity) / 2.0
-		#particle_vertical_velocity = (vertical_past.particle_vertical_velocity + horizontal_past.particle_vertical_velocity) / 2.0
-		#
-		#particle_horizontal_velocity += particle_horizontal_acceleration
-		#particle_vertical_velocity += particle_vertical_acceleration
-		#
-		#particle_location = (vertical_past.particle_location + horizontal_past.particle_location) / 2.0
-		#particle_location += (particle_horizontal_velocity + particle_vertical_velocity) / 2.0
 		particle_horizontal_velocity = horizontal_past.particle_horizontal_velocity
 		particle_vertical_velocity = vertical_past.particle_vertical_velocity
-		
-		particle_horizontal_velocity += particle_horizontal_acceleration
-		particle_vertical_velocity += particle_vertical_acceleration
-		
-		particle_location = (vertical_past.particle_location + horizontal_past.particle_location) / 2.0
-		particle_location += (particle_horizontal_velocity + particle_vertical_velocity) / 2.0
+		past_particle_location = Vector2(horizontal_past.particle_location, vertical_past.particle_location)
 	
-	if particle_location >= 8.0:
-		particle_location = (8.0 - particle_location) + 8.0
-		particle_horizontal_velocity *= -0.5
-		particle_vertical_velocity *= -0.5
+	particle_horizontal_velocity += particle_horizontal_acceleration
+	particle_vertical_velocity += particle_vertical_acceleration
 	
-	pos_label.text = float_to_base(particle_location, 16, "012345678ABCDEFG")
-	t1_vel_label.text = float_to_base(particle_horizontal_velocity, 16, "012345678ABCDEFG")
-	t2_vel_label.text = float_to_base(particle_vertical_velocity, 16, "012345678ABCDEFG")
+	# Controls the position of the particle given its two pasts
+	particle_location = past_particle_location.y
+	# Controls the velocity of the particle given its two pasts
+	if abs(particle_vertical_velocity) > abs(particle_horizontal_velocity):
+		particle_location += particle_vertical_velocity
+	else:
+		particle_location += particle_horizontal_velocity
+	
+	#if particle_location >= 8.0:
+		#particle_location = (8.0 - particle_location) + 8.0
+		#particle_horizontal_velocity *= -0.5
+		#particle_vertical_velocity *= -0.5
+	
+	pos_label.text = str(particle_location)
+	t1_vel_label.text = str(particle_horizontal_velocity)
+	t2_vel_label.text = str(particle_vertical_velocity)
 	modulate = Color((particle_horizontal_velocity + 4.0) / 8.0, (particle_vertical_velocity + 4.0) / 8.0, (particle_location + 4.0) / 8.0)

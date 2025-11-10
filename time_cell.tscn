@@ -1,15 +1,14 @@
 [gd_scene load_steps=6 format=3 uid="uid://bngandayl82y2"]
 
-[ext_resource type="Script" path="res://time_cell.gd" id="1_so6s8"]
+[ext_resource type="Script" uid="uid://ccj4rrkklodfr" path="res://time_cell.gd" id="1_so6s8"]
 [ext_resource type="FontFile" uid="uid://bca4leb61q0q4" path="res://white-rabbit.TTF" id="1_ya4qw"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crrbs"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dj1sd"]
 bg_color = Color(0.0926804, 0.0926804, 0.0926804, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8xcx2"]
 bg_color = Color(0.0926804, 0.0926804, 0.0926804, 1)
@@ -19,12 +18,13 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(1, 1, 1, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dj1sd"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crrbs"]
 bg_color = Color(0.0926804, 0.0926804, 0.0926804, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
 
 [node name="TimeCell" type="Node2D"]
 script = ExtResource("1_so6s8")
@@ -35,9 +35,9 @@ offset_top = 2.0
 offset_right = 126.0
 offset_bottom = 126.0
 focus_mode = 0
-theme_override_styles/hover = SubResource("StyleBoxFlat_crrbs")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_8xcx2")
 theme_override_styles/normal = SubResource("StyleBoxFlat_dj1sd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8xcx2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_crrbs")
 
 [node name="PositionLabel" type="Label" parent="."]
 offset_left = 4.0

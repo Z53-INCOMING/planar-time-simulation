@@ -1,9 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://bfvpxxqv3quf4"]
+[gd_scene load_steps=2 format=3 uid="uid://bfvpxxqv3quf4"]
 
-[ext_resource type="Script" path="res://world.gd" id="1_7cd1q"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5ql0x"]
-load_path = "res://.godot/imported/FA.png-fdeeeaeea9175e8b4f4ca8519304409c.ctex"
+[ext_resource type="Script" uid="uid://7mo6swg553ar" path="res://world.gd" id="1_7cd1q"]
 
 [node name="World" type="Node2D"]
 script = ExtResource("1_7cd1q")
@@ -20,7 +17,6 @@ scale = Vector2(4, 4)
 texture_filter = 1
 position = Vector2(0, 8)
 scale = Vector2(16, 16)
-texture = SubResource("CompressedTexture2D_5ql0x")
 hframes = 16
 vframes = 16
 

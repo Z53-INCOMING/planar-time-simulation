@@ -61,9 +61,9 @@ func _process(delta):
 		render_anim()
 	
 	var mouse_position_transformed := (get_global_mouse_position() - Vector2(2340.5, 656)) / 64.0
-	var frame := clampi(int(mouse_position_transformed.x), 0, 15) + clampi(int(mouse_position_transformed.y) * 16, 0, 15)
+	var frame := clampi(int(mouse_position_transformed.x), 0, 15) + (clampi(int(mouse_position_transformed.y), 0, 15) * 16)
 	
-	if mouse_position_transformed.clamp(Vector2.ZERO, Vector2.ONE * 16.0) == mouse_position_transformed:
+	if mouse_position_transformed.clamp(Vector2.ZERO, Vector2.ONE * 16.0).distance_squared_to(mouse_position_transformed) < 0.01:
 		animation_viewer.frame = frame
 
 func render_anim():
@@ -78,8 +78,8 @@ func render_anim():
 			if particle_coordinate.x > -1 and particle_coordinate.x < 16:
 				image.set_pixelv(particle_coordinate + time_coordinate, Color.WEB_GREEN)
 	
-	for x in 16:
-		image.fill_rect(Rect2i(Vector2i((x * 16) + 9, 0), Vector2i(7, 16)), Color.FIREBRICK)
+	#for x in 16:
+		#image.fill_rect(Rect2i(Vector2i((x * 16) + 9, 0), Vector2i(7, 16)), Color.FIREBRICK)
 	
 	#image.save_png("user://" + float_to_base(floor(randf() * 4096.0), 16, "012345678ABCDEFG") + ".png")
 	
