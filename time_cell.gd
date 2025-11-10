@@ -84,12 +84,9 @@ func calculate():
 	particle_vertical_velocity += particle_vertical_acceleration
 	
 	# Controls the position of the particle given its two pasts
-	particle_location = past_particle_location.y
+	particle_location = (past_particle_location.x + past_particle_location.y) / 2.0
 	# Controls the velocity of the particle given its two pasts
-	if abs(particle_vertical_velocity) > abs(particle_horizontal_velocity):
-		particle_location += particle_vertical_velocity
-	else:
-		particle_location += particle_horizontal_velocity
+	particle_location += (particle_horizontal_velocity + particle_vertical_velocity) / 2.0
 	
 	#if particle_location >= 8.0:
 		#particle_location = (8.0 - particle_location) + 8.0
